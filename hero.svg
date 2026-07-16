@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Плейсхолдер фонового изображения героя. Замените на своё фото (1920x1080+) или видео. -->
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe3c0"/>
+      <stop offset="55%" stop-color="#e9dca8"/>
+      <stop offset="100%" stop-color="#c9a85f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <!-- холмы / поля -->
+  <path d="M0 760 Q480 660 960 740 T1920 720 V1080 H0 Z" fill="#7a8a4e" opacity="0.85"/>
+  <path d="M0 860 Q480 800 960 860 T1920 840 V1080 H0 Z" fill="#5e6f3a" opacity="0.9"/>
+  <path d="M0 960 Q640 920 1280 960 T1920 950 V1080 H0 Z" fill="#46562b"/>
+  <text x="960" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#3a4a22" opacity="0.5">[ Фоновое фото — замените на своё ]</text>
+</svg>

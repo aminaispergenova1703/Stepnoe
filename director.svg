@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Плейсхолдер портрета руководителя. Замените на реальное фото. -->
+<svg width="600" height="700" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="700" fill="#e7e2d4"/>
+  <circle cx="300" cy="270" r="120" fill="#cdc4a3"/>
+  <path d="M120 700 C120 520 200 440 300 440 C400 440 480 520 480 700 Z" fill="#cdc4a3"/>
+  <text x="300" y="660" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#8a805e">[ Фото руководителя ]</text>
+</svg>

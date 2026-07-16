@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Заголовок вкладки задаётся переводами (meta.title) в main.js -->
+  <title data-i18n="meta.title">ТОО «Степное»</title>
+  <meta name="description" content="ТОО «Степное» — аграрное предприятие: растениеводство и животноводство. Костанайская область, Житикаринский район, с. Степное." />
+
+  <!-- Google Fonts: заголовочный (Playfair Display) + текстовый (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================ ШАПКА ============================ -->
+  <header class="header" id="header">
+    <a class="header__logo" href="#intro" aria-label="ТОО Степное — на главную">
+      <img src="assets/logo.png" alt="" class="header__logo-img" />
+      <span class="header__logo-text">ТОО «Степное»</span>
+    </a>
+
+    <!-- Меню для десктопа -->
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a href="#intro"      class="nav-link" data-section="intro"      data-i18n="nav.home">Главная</a>
+      <a href="#history"    class="nav-link" data-section="history"    data-i18n="nav.history">История</a>
+      <a href="#activities" class="nav-link" data-section="activities" data-i18n="nav.activities">Направления</a>
+      <a href="#crops"      class="nav-link" data-section="crops"      data-i18n="nav.crops">Растениеводство</a>
+      <a href="#livestock"  class="nav-link" data-section="livestock"  data-i18n="nav.livestock">Животноводство</a>
+      <a href="#director"   class="nav-link" data-section="director"   data-i18n="nav.director">Руководитель</a>
+      <a href="#contacts"   class="nav-link" data-section="contacts"   data-i18n="nav.contacts">Контакты</a>
+    </nav>
+
+    <!-- Переключатель языков (десктоп) -->
+    <div class="lang-switch" role="group" aria-label="Выбор языка">
+      <button type="button" class="lang-btn" data-lang="kz" data-i18n="lang.kz">ҚАЗ</button>
+      <button type="button" class="lang-btn" data-lang="ru" data-i18n="lang.ru">РУС</button>
+      <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en">ENG</button>
+    </div>
+
+    <!-- Бургер (мобильный) -->
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===================== МОБИЛЬНОЕ МЕНЮ ===================== -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      <a href="#intro"      class="mobile-link" data-i18n="nav.home">Главная</a>
+      <a href="#history"    class="mobile-link" data-i18n="nav.history">История</a>
+      <a href="#activities" class="mobile-link" data-i18n="nav.activities">Направления</a>
+      <a href="#crops"      class="mobile-link" data-i18n="nav.crops">Растениеводство</a>
+      <a href="#livestock"  class="mobile-link" data-i18n="nav.livestock">Животноводство</a>
+      <a href="#director"   class="mobile-link" data-i18n="nav.director">Руководитель</a>
+      <a href="#contacts"   class="mobile-link" data-i18n="nav.contacts">Контакты</a>
+    </nav>
+    <div class="lang-switch lang-switch--mobile" role="group" aria-label="Выбор языка">
+      <button type="button" class="lang-btn" data-lang="kz" data-i18n="lang.kz">ҚАЗ</button>
+      <button type="button" class="lang-btn" data-lang="ru" data-i18n="lang.ru">РУС</button>
+      <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en">ENG</button>
+    </div>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay" hidden></div>
+
+  <!-- ===================== БОКОВЫЕ ТОЧКИ ===================== -->
+  <nav class="dots" id="dots" aria-label="Навигация по секциям">
+    <a href="#intro"      class="dot" data-section="intro"      aria-label="Главная"></a>
+    <a href="#history"    class="dot" data-section="history"    aria-label="История"></a>
+    <a href="#activities" class="dot" data-section="activities" aria-label="Направления"></a>
+    <a href="#crops"      class="dot" data-section="crops"      aria-label="Растениеводство"></a>
+    <a href="#livestock"  class="dot" data-section="livestock"  aria-label="Животноводство"></a>
+    <a href="#director"   class="dot" data-section="director"   aria-label="Руководитель"></a>
+    <a href="#contacts"   class="dot" data-section="contacts"   aria-label="Контакты"></a>
+  </nav>
+
+  <!-- ===================== КОНТЕЙНЕР СЕКЦИЙ ===================== -->
+  <main class="snap" id="snap">
+
+    <!-- ---------- 1. ИНТРО / ГЕРОЙ ---------- -->
+    <section class="section section--hero" id="intro">
+      <!-- Фон: изображение-плейсхолдер. Чтобы использовать видео, раскомментируйте <video>
+           ниже, положите файл в assets/video/ и скройте .hero__bg-img. -->
+      <div class="hero__bg">
+        <!-- Фоновое фото с медленным Ken Burns (ощущение лёгкого движения сцены) -->
+        <img src="assets/images/combine.png" alt="" class="hero__bg-img" />
+        <!--
+        <video class="hero__bg-video" autoplay muted loop playsinline poster="assets/images/combine.png">
+          <source src="assets/video/intro.webm" type="video/webm" />
+          <source src="assets/video/intro.mp4" type="video/mp4" />
+        </video>
+        -->
+        <!-- Плывущая дымка/облака над небом -->
+        <div class="hero__clouds" aria-hidden="true"></div>
+        <!-- Поднимающаяся пыль у трактора (частицы добавляются в main.js) -->
+        <div class="hero__dust" id="heroDust" aria-hidden="true"></div>
+        <!-- Солнечные зайчики / световые блики (генерируются в main.js) -->
+        <div class="hero__glints" id="heroGlints" aria-hidden="true"></div>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="hero__content section__inner">
+        <h1 class="hero__title" data-i18n="intro.heroTitle">СТЕПНОЕ</h1>
+        <p class="hero__slogan" data-i18n="intro.slogan">Слоган</p>
+
+        <!-- Блок «в цифрах»: значения — в data-target, легко менять -->
+        <div class="stats" aria-label="Предприятие в цифрах">
+          <div class="stat">
+            <span class="stat__num" data-target="25" data-suffix="" data-i18n-attr="data-prefix:intro.stats.years.prefix">0</span>
+            <span class="stat__label" data-i18n="intro.stats.years.label">лет на рынке</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-target="40000" data-suffix="">0</span>
+            <span class="stat__label" data-i18n="intro.stats.hectares.label">гектаров земли</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-target="25000" data-suffix="">0</span>
+            <span class="stat__label" data-i18n="intro.stats.arable.label">гектаров пашни</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-target="15000" data-suffix="">0</span>
+            <span class="stat__label" data-i18n="intro.stats.pasture.label">гектаров пастбищ</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#history" class="hero__scroll" aria-label="Листать вниз">
+        <span data-i18n="intro.scroll">Листать вниз</span>
+        <span class="hero__arrow" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ---------- 2. ИСТОРИЯ ---------- -->
+    <section class="section section--scrollable" id="history">
+      <div class="section__inner reveal">
+        <p class="section__eyebrow" data-i18n="history.subtitle">Подзаголовок</p>
+        <h2 class="section__title" data-i18n="history.title">История</h2>
+
+        <div class="history__grid">
+          <div class="history__text">
+            <p data-i18n="history.p1">Текст 1</p>
+            <p data-i18n="history.p2">Текст 2</p>
+          </div>
+          <div class="history__photos">
+            <figure class="photo-card photo-card--1">
+              <img src="assets/images/history1.png" alt="" data-i18n-attr="alt:history.title" />
+            </figure>
+            <figure class="photo-card photo-card--2">
+              <img src="assets/images/history2.png" alt="" data-i18n-attr="alt:history.title" />
+            </figure>
+          </div>
+        </div>
+
+        <h3 class="timeline__title" data-i18n="history.timelineTitle">Ключевые вехи</h3>
+        <!-- Таймлайн отрисовывается из translations (history.timeline) в main.js -->
+        <ol class="timeline" id="timeline"></ol>
+
+        <h3 class="sources__title" data-i18n="history.sourcesTitle">Источники</h3>
+        <!-- Источники отрисовываются из translations (history.sources) в main.js -->
+        <ul class="sources" id="sources"></ul>
+      </div>
+    </section>
+
+    <!-- ---------- 3. НАПРАВЛЕНИЯ ---------- -->
+    <section class="section" id="activities">
+      <div class="directions reveal">
+        <!-- Фоновая картина: растениеводство сверху, животноводство снизу -->
+        <div class="directions__mural" aria-hidden="true">
+          <img class="directions__bg" src="assets/images/directions.jpg" alt="" />
+        </div>
+
+        <!-- Текст-кнопки справа -->
+        <div class="directions__links">
+          <a href="#crops" class="dir-link dir-link--crops">
+            <span class="dir-link__steam" data-i18n="activities.crops.title" aria-hidden="true">Растениеводство</span>
+            <span class="dir-link__text"  data-i18n="activities.crops.title">Растениеводство</span>
+          </a>
+          <a href="#livestock" class="dir-link dir-link--live">
+            <span class="dir-link__steam" data-i18n="activities.livestock.title" aria-hidden="true">Животноводство</span>
+            <span class="dir-link__text"  data-i18n="activities.livestock.title">Животноводство</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 4. РАСТЕНИЕВОДСТВО ---------- -->
+    <section class="section section--scrollable" id="crops">
+      <div class="section__inner reveal">
+        <div class="crops-layout">
+          <div class="crops-intro">
+            <h2 class="section__title" data-i18n="crops.title">Растениеводство</h2>
+            <p data-i18n="crops.intro.0"></p>
+            <p data-i18n="crops.intro.1"></p>
+            <p data-i18n="crops.intro.2"></p>
+          </div>
+          <div class="crops-right">
+            <p class="crops-hint" data-i18n="crops.lead">Наведите курсор на культуру, чтобы узнать о ней больше.</p>
+            <!-- Карточки культур отрисовываются из translations (crops.items) в main.js -->
+            <div class="crop-grid" id="cropsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 5. ЖИВОТНОВОДСТВО ---------- -->
+    <section class="section section--scrollable" id="livestock">
+      <div class="section__inner reveal">
+        <div class="crops-layout">
+          <div class="crops-intro">
+            <h2 class="section__title" data-i18n="livestock.title">Животноводство</h2>
+            <p data-i18n="livestock.intro.0"></p>
+            <p data-i18n="livestock.intro.1"></p>
+          </div>
+          <div class="crops-right">
+            <p class="crops-hint" data-i18n="livestock.lead">Наведите курсор на животное, чтобы узнать о породе больше.</p>
+            <!-- Карточки животных отрисовываются из translations (livestock.items) в main.js -->
+            <div class="crop-grid livestock-grid" id="livestockGrid"></div>
+          </div>
+        </div>
+        <!-- Сноска о породе (livestock.note) — рендерится в main.js -->
+        <aside class="breed-note" id="livestockNote"></aside>
+      </div>
+    </section>
+
+    <!-- ---------- 6. РУКОВОДИТЕЛЬ ---------- -->
+    <section class="section section--scrollable" id="director">
+      <div class="section__inner reveal">
+        <h2 class="section__title" data-i18n="director.title">Руководитель</h2>
+
+        <div class="director">
+          <!-- Левая колонка: фото -->
+          <figure class="director__photo reveal reveal--d1">
+            <img src="assets/images/director.jpg" alt="" data-i18n-attr="alt:director.name"
+                 onerror="this.onerror=null;this.src='assets/images/director.svg'" />
+          </figure>
+
+          <!-- Правая колонка: имя, фразы, цифры, цитата -->
+          <div class="director__body">
+            <div class="reveal reveal--d2">
+              <h3 class="director__name" data-i18n="director.name">Имя</h3>
+              <p class="director__role" data-i18n="director.role">Должность</p>
+              <p class="director__lead" data-i18n="director.bio1">Фраза 1</p>
+              <p class="director__lead" data-i18n="director.bio2">Фраза 2</p>
+            </div>
+
+            <!-- Плашки с цифрами (значения — в data-атрибутах) -->
+            <div class="dstats reveal reveal--d3">
+              <div class="dstat">
+                <span class="dstat__num stat__num" data-target="2015" data-prefix="с " data-plain>0</span>
+                <span class="dstat__label" data-i18n="director.stats.lead.label">руководит хозяйством</span>
+              </div>
+              <div class="dstat">
+                <span class="dstat__num stat__num" data-target="25" data-suffix="+">0</span>
+                <span class="dstat__label" data-i18n="director.stats.experience.label">лет в сельском хозяйстве</span>
+              </div>
+              <div class="dstat">
+                <span class="dstat__num stat__num" data-target="2">0</span>
+                <span class="dstat__label" data-i18n="director.stats.enterprises.label">предприятия под управлением</span>
+              </div>
+            </div>
+
+            <!-- Выноска-цитата (пересказ мысли, не дословная цитата) -->
+            <blockquote class="director__quote reveal reveal--d4">
+              <p data-i18n="director.quote">Цитата</p>
+              <cite data-i18n="director.quoteAuthor">— Арман Испергенов</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <h3 class="detail__subtitle" data-i18n="director.pubTitle">Публикации</h3>
+        <!-- Карточки публикаций отрисовываются из translations (director.pubs) -->
+        <div class="pubs pubs--single" id="pubs"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 7. КОНТАКТЫ ---------- -->
+    <section class="section section--scrollable" id="contacts">
+      <div class="section__inner reveal">
+        <h2 class="section__title" data-i18n="contacts.title">Контакты</h2>
+
+        <div class="contacts__grid">
+          <ul class="contacts__list">
+            <li>
+              <span class="contacts__label" data-i18n="contacts.nameLabel">Контактное лицо</span>
+              <span class="contacts__value" data-i18n="contacts.name">—</span>
+            </li>
+            <li>
+              <span class="contacts__label" data-i18n="contacts.phoneLabel">Телефон</span>
+              <a class="contacts__value" id="contactPhone" href="#" data-i18n="contacts.phone">—</a>
+            </li>
+            <li>
+              <span class="contacts__label" data-i18n="contacts.whatsappLabel">WhatsApp</span>
+              <a class="contacts__value" id="contactWhatsapp" href="#" target="_blank" rel="noopener" data-i18n="contacts.whatsapp">—</a>
+            </li>
+            <li>
+              <span class="contacts__label" data-i18n="contacts.addressLabel">Адрес</span>
+              <span class="contacts__value" data-i18n="contacts.address">—</span>
+            </li>
+            <li>
+              <span class="contacts__label" data-i18n="contacts.hoursLabel">Режим работы</span>
+              <span class="contacts__value" data-i18n="contacts.hours">—</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>
+          <span data-i18n="intro.name">ТОО «Степное»</span>
+          &copy; <span id="year">2026</span>.
+          <span data-i18n="footer.rights">Все права защищены.</span>
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Скрипты: сначала тексты, затем логика -->
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
